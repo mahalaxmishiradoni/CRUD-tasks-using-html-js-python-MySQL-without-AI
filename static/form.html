@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6fb">
+  <title>Add a user | User Studio</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/" aria-label="User Studio home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M16 20v-1.5a4.5 4.5 0 0 0-4.5-4.5h-4A4.5 4.5 0 0 0 3 18.5V20" />
+            <circle cx="9.5" cy="7.5" r="4" />
+            <path d="M17 11a4 4 0 0 0 0-7.8M21 20v-1.5a4.5 4.5 0 0 0-3.5-4.4" />
+          </svg>
+        </span>
+        <span>User<span class="brand-accent">Studio</span></span>
+      </a>
+      <nav aria-label="Page navigation">
+        <a class="nav-link" href="/">Directory</a>
+        <a class="nav-cta active" href="/users/new"><span aria-hidden="true">+</span> Add user</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page form-page">
+    <a class="back-link" href="/"><span aria-hidden="true">←</span> Back to directory</a>
+    <section class="panel form-panel" id="user-form">
+      <div class="section-heading">
+        <div class="heading-with-icon">
+          <span class="section-icon form-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+          </span>
+          <div>
+            <p class="eyebrow" id="form-eyebrow">NEW RECORD</p>
+            <h1 id="form-title">Add a user</h1>
+          </div>
+        </div>
+      </div>
+      <p class="form-intro" id="form-intro">Enter the user's details to add them to your directory.</p>
+      <div id="message" class="message" role="status" aria-live="polite" hidden></div>
+      <form id="user-form-element">
+        <div class="form-grid">
+          <label>
+            First name
+            <input name="firstname" autocomplete="given-name" maxlength="100" placeholder="e.g. Alex" required>
+          </label>
+          <label>
+            Last name
+            <input name="lastname" autocomplete="family-name" maxlength="100" placeholder="e.g. Morgan" required>
+          </label>
+          <label class="wide-field">
+            Email address
+            <input name="emailId" type="email" autocomplete="email" maxlength="255" placeholder="alex@example.com" required>
+          </label>
+          <label class="wide-field">
+            Password
+            <input name="password" type="password" autocomplete="new-password" maxlength="128" placeholder="Create a secure password" required>
+            <span id="password-help" class="field-help">Your password is securely encrypted.</span>
+          </label>
+        </div>
+        <div class="form-actions">
+          <button class="button primary" id="save-button" type="submit">Add user <span aria-hidden="true">→</span></button>
+          <a class="button secondary" href="/">Cancel</a>
+        </div>
+      </form>
+      <div class="privacy-note">
+        <span class="privacy-icon" aria-hidden="true">✓</span>
+        <span>Your data stays private and secure</span>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <span class="footer-brand">UserStudio</span>
+    <span>Simple tools for keeping people organized.</span>
+    <span class="footer-secure"><span aria-hidden="true">●</span> Your data is secure</span>
+  </footer>
+</body>
+</html>

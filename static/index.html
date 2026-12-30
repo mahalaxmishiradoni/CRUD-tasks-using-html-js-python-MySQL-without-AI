@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6fb">
+  <title>User directory | User Studio</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/" aria-label="User Studio home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M16 20v-1.5a4.5 4.5 0 0 0-4.5-4.5h-4A4.5 4.5 0 0 0 3 18.5V20" />
+            <circle cx="9.5" cy="7.5" r="4" />
+            <path d="M17 11a4 4 0 0 0 0-7.8M21 20v-1.5a4.5 4.5 0 0 0-3.5-4.4" />
+          </svg>
+        </span>
+        <span>User<span class="brand-accent">Studio</span></span>
+      </a>
+      <nav aria-label="Page navigation">
+        <a class="nav-link active" href="/">Directory</a>
+        <a class="nav-cta" href="/users/new"><span aria-hidden="true">+</span> Add user</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="intro">
+      <div class="intro-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> USER MANAGEMENT</p>
+        <h1>Manage your<br><span>user directory.</span></h1>
+        <p class="intro-description">Review and maintain user records from one centralized workspace.</p>
+      </div>
+      <div class="intro-art" aria-hidden="true">
+        <div class="art-orbit orbit-one"></div>
+        <div class="art-orbit orbit-two"></div>
+        <div class="art-avatar avatar-one">A</div>
+        <div class="art-avatar avatar-two">M</div>
+        <div class="art-avatar avatar-three">J</div>
+        <div class="art-card">
+          <span class="art-card-icon">✦</span>
+          <span><strong>People first</strong><small>Everything in one place</small></span>
+        </div>
+      </div>
+    </section>
+
+    <div id="message" class="message" role="status" aria-live="polite" hidden></div>
+
+    <section class="panel users-panel directory-panel" id="users">
+      <div class="section-heading users-heading">
+        <div>
+          <p class="eyebrow">YOUR SPACE</p>
+          <h2>User directory <span id="user-count" class="count">0</span></h2>
+        </div>
+        <button class="button refresh-button" id="refresh-button" type="button" aria-label="Refresh user list" title="Refresh list">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M20 7v5h-5M4.5 10a7.5 7.5 0 0 1 13-3L20 12M4 17v-5h5m10.5 2a7.5 7.5 0 0 1-13 3L4 12" />
+          </svg>
+          <span>Refresh</span>
+        </button>
+      </div>
+      <p class="directory-description">Review the users in your database.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col">Email address</th>
+              <th scope="col">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="user-list"></tbody>
+        </table>
+        <div id="empty-state" class="empty-state">
+          <span class="empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <circle cx="9" cy="8" r="3.5" />
+              <path d="M2.5 20v-1.3a4.2 4.2 0 0 1 4.2-4.2h4.6a4.2 4.2 0 0 1 4.2 4.2V20M18 8v6m3-3h-6" />
+            </svg>
+          </span>
+          <strong>Your directory is ready</strong>
+          <span>Add your first user to get started.</span>
+          <a href="/users/new">Add a user <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <span class="footer-brand">UserStudio</span>
+    <span>Simple tools for keeping people organized.</span>
+    <span class="footer-secure"><span aria-hidden="true">●</span> Your data is secure</span>
+  </footer>
+</body>
+</html>
